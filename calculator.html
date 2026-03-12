@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busify Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --busify-blue: #004d71;
+            --input-bg: #d9e8ef;
+            --text-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .main-container {
+            width: 1200px;
+            background: white;
+            display: flex;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* --- Left Column (Main Content) --- */
+        .left-panel {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00a8ff;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+
+        .auth-btns .btn {
+            border: 1px solid #555;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+
+        .hero-section {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .side-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature-item {
+            width: 80px;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .feature-item img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .bus-display {
+            flex: 1;
+            text-align: center;
+        }
+
+        .bus-display img {
+            max-width: 90%;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        .quick-booking {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        .booking-bar {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            border: 1px solid #ddd;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            background: var(--busify-blue);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-col h4 { margin-bottom: 15px; font-size: 14px; color: #8ecae6; }
+        .footer-col p { font-size: 12px; margin-bottom: 8px; color: #ddd; }
+
+        /* --- Right Column (Form) --- */
+        .right-panel {
+            flex: 1;
+            background: #fff;
+            padding: 30px 20px;
+            border-left: 1px solid #eee;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 11px; margin-bottom: 5px; color: #666; }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: var(--input-bg);
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background: #00a8ff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-alt {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .social-circle {
+            width: 35px;
+            height: 35px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--busify-blue);
+        }
+
+        .role-selector {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .role-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #333;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <header>
+                <div class="logo">BUSIFY</div>
+                <nav>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Services</a>
+                    <a href="#">Contact</a>
+                </nav>
+                <div class="auth-btns">
+                    <a href="#" class="btn">Sign In</a>
+                    <a href="#" class="btn">Sign Up</a>
+                </div>
+            </header>
+
+            <div class="hero-section">
+                <div class="side-features">
+                    <div class="feature-item">
+                        <img src="https://via.placeholder.com/80?text=Rating" alt="Rating">
+                        Rating
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://via.placeholder.com/80?text=Booking" alt="Booking">
+                        Fast Booking
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://via.placeholder.com/80?text=Tracking" alt="Tracking">
+                        Tracking
+                    </div>
+                </div>
+
+                <div class="bus-display">
+                    <img src="https://pngimg.com/uploads/bus/bus_PNG8614.png" alt="Bus">
+                </div>
+            </div>
+
+            <div class="quick-booking">
+                <div class="booking-bar">Check Seat Availability <i class="fa fa-chevron-down"></i></div>
+                <div class="booking-bar">Check Ticket Price <i class="fa fa-chevron-down"></i></div>
+            </div>
+
+            <footer>
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <p>About Us</p>
+                    <p>Privacy Policy</p>
+                    <p>Track your bus</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links</h4>
+                    <p>Contact us</p>
+                    <p>Careers</p>
+                    <p>Help & Support</p>
+                </div>
+                <div class="footer-col" style="text-align: right;">
+                    <div class="logo" style="color: white; margin-bottom: 10px;">BUSIFY</div>
+                    <p>Safe and Reliable Booking</p>
+                    <div class="social-login" style="justify-content: flex-end;">
+                        <i class="fab fa-facebook social-circle"></i>
+                        <i class="fab fa-twitter social-circle"></i>
+                        <i class="fab fa-instagram social-circle"></i>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <div class="right-panel">
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="First Name">
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Last Name">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" placeholder="e.g. +91 000 0000">
+            </div>
+            <div class
